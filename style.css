@@ -1,18 +1,18 @@
-body {
-    font-family: Arial;
-    text-align: center;
-    background: #f0f4f8;
+#forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
-.weather-container {
-    background: white;
-    padding: 20px;
-    width: 250px;
-    margin: auto;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px #ccc;
+.forecast-card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
 }
 
-img {
-    width: 80px;
+.forecast-card img {
+  width: 60px;
 }
