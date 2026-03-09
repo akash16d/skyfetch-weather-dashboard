@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>SkyFetch Weather Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+  <title>SkyFetch Weather</title>
 </head>
 <body>
 
 <h1>SkyFetch Weather Dashboard</h1>
 
-<div class="weather-container">
-    <h2 id="city"></h2>
-    <img id="icon" />
-    <p id="temperature"></p>
-    <p id="description"></p>
-</div>
+<input type="text" id="cityInput" placeholder="Enter city name">
+<button id="searchBtn">Search</button>
 
-<!-- Axios CDN -->
-<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<p id="loading" style="display:none;">Loading weather...</p>
+<p id="error" style="color:red;"></p>
+
+<div id="weatherResult">
+  <h2 id="cityName"></h2>
+  <p id="temperature"></p>
+  <p id="description"></p>
+</div>
 
 <script src="app.js"></script>
 

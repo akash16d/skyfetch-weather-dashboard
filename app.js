@@ -1,26 +1,51 @@
-const apiKey = "32cd52600f41a74017360230bec4eb9d";
-const city = "London";
+const searchBtn = document.getElementById("searchBtn");
+const cityInput = document.getElementById("cityInput");
 
-const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+const cityName = document.getElementById("cityName");
+const temperature = document.getElementById("temperature");
+const description = document.getElementById("description");
 
-axios.get(url)
-.then(function(response){
+const loading = document.getElementById("loading");
+const error = document.getElementById("error");
 
-    const data = response.data;
+const API_KEY = "YOUR_API_KEY";
 
-    const cityName = data.name;
-    const temperature = data.main.temp;
-    const description = data.weather[0].description;
-    const icon = data.weather[0].icon;
+searchBtn.addEventListener("click", getWeather);
 
-    document.getElementById("city").textContent = cityName;
-    document.getElementById("temperature").textContent = "Temperature: " + temperature + "°C";
-    document.getElementById("description").textContent = description;
+async function getWeather() {
 
-    document.getElementById("icon").src =
-    `https://openweathermap.org/img/wn/${icon}@2x.png`;
+    const city = cityInput.value.trim();
 
-})
-.catch(function(error){
-    console.log("Error fetching weather data:", error);
-});
+    if(city === ""){
+        error.textContent = "Please enter a city name.";
+        return;
+    }
+
+    error.textContent = "";
+    loading.style.display = "block";
+
+    try {
+
+        const response = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`
+        );
+
+        if(!response.ok){
+            throw new Error("City not found");
+        }
+
+        const data = await response.json();
+
+        cityName.textContent = data.name;
+        temperature.textContent = `Temperature: ${data.main.temp} °C`;
+        description.textContent = `Weather: ${data.weather[0].description}`;
+
+    }
+    catch(err){
+        error.textContent = err.message;
+    }
+
+    finally{
+        loading.style.display = "none";
+    }
+}
