@@ -1,18 +1,13 @@
-#forecast {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
-  margin-top: 20px;
+#recentSearches {
+  margin-top: 15px;
 }
 
-.forecast-card {
-  background: #ffffff;
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-}
-
-.forecast-card img {
-  width: 60px;
+#recentSearches button {
+  margin: 5px;
+  padding: 6px 12px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
 }
